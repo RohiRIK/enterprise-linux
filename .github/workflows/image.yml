@@ -24,7 +24,7 @@ jobs:
   unit:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Tools
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-yaml shellcheck
       - name: Image unit tests
@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
@@ -48,7 +48,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends xorriso qemu-system-x86 qemu-utils ovmf swtpm python3-yaml
       - name: Base ISO (cached)
         id: iso
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: iso/${{ env.UBUNTU_ISO }}
           key: ${{ env.UBUNTU_ISO }}
@@ -99,7 +99,7 @@ jobs:
           [ "$rc" -eq 1 ] || { echo "secret check failed (grep rc=$rc), not uploading" >&2; exit 1; }
       - name: Logs
         if: always() && steps.scrub.outcome == 'success'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: vm-logs
           path: vm/*.log
@@ -107,7 +107,7 @@ jobs:
       # kept for one day.
       - name: Screenshot
         if: always() && steps.scrub.outcome == 'success'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: vm-screen
           path: vm/screen.ppm
